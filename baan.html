@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="สำรวจโมเดลบ้าน A4 แบบ 3D และแปลน 2D">
+  <title>บ้าน A4 — สำรวจโมเดลบ้าน</title>
+  <link rel="stylesheet" href="a4-style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="บ้าน A4 หน้าหลัก">
+      <span class="brand-mark" aria-hidden="true">A4</span>
+      <span>
+        <strong>BAAN <span class="brand-light">/ บ้าน A4</span></strong>
+        <small>สำรวจบ้านในแบบของคุณ</small>
+      </span>
+    </a>
+    <div class="header-note"><span class="status-dot"></span> โมเดลแนวคิด · ทดลองหมุนดูได้</div>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">บ้านสองชั้น · แบบ A4</p>
+        <h1 id="page-title">พื้นที่สำหรับทุกจังหวะของบ้าน</h1>
+        <p class="intro-copy">ชมภาพรวมบ้าน เลือกดูแต่ละชั้น และสำรวจการจัดวางห้องจากโมเดลเดียวกัน</p>
+      </div>
+      <div class="stats" aria-label="ข้อมูลสรุปบ้าน">
+        <div class="stat"><strong id="spec-bedrooms">—</strong><span>ห้องนอน</span></div>
+        <div class="stat"><strong id="spec-baths">—</strong><span>ห้องน้ำ</span></div>
+        <div class="stat"><strong id="spec-area">—</strong><span>ตร.ม. พื้นที่ในอาคาร*</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="เครื่องมือสำรวจโมเดลบ้าน">
+      <aside class="sidebar">
+        <section class="panel room-panel" aria-labelledby="rooms-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">สำรวจพื้นที่</p>
+              <h2 id="rooms-title">เลือกห้อง</h2>
+            </div>
+            <span class="heading-mark" aria-hidden="true">⌖</span>
+          </div>
+          <p class="helper">เลือกชื่อห้องเพื่อเน้นตำแหน่งในโมเดลหรือแปลน</p>
+          <div id="room-list" class="room-list" aria-label="รายการห้อง"></div>
+        </section>
+
+        <details class="panel data-panel">
+          <summary>
+            <span><span class="eyebrow">ข้อมูลแบบ</span><strong>พื้นที่แต่ละห้อง</strong></span>
+            <span class="summary-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ห้อง</th><th>ขนาด ม.</th><th>พื้นที่รวม</th><th>สุทธิ</th></tr>
+              </thead>
+              <tbody id="area-table"></tbody>
+            </table>
+          </div>
+          <p class="fineprint">* พื้นที่คำนวณจากกรอบห้องในโมเดลแนวคิด ไม่ใช่พื้นที่สำรวจหรือแบบก่อสร้าง</p>
+        </details>
+
+        <details class="panel data-panel">
+          <summary>
+            <span><span class="eyebrow">รายการตั้งต้น</span><strong>โจทย์ของแบบ A4</strong></span>
+            <span class="summary-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>หัวข้อ</th><th>เป้าหมาย</th><th>ในแบบ</th><th>ผล</th></tr>
+              </thead>
+              <tbody id="brief-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </aside>
+
+      <section class="viewer panel" aria-labelledby="view-title">
+        <div class="viewer-toolbar">
+          <div class="toolbar-group mode-switch" role="group" aria-label="เลือกรูปแบบการแสดงผล">
+            <button id="mode3d" class="segmented-button" type="button" aria-pressed="true">3D</button>
+            <button id="mode2d" class="segmented-button" type="button" aria-pressed="false">แปลน 2D</button>
+          </div>
+          <div class="toolbar-group floor-switch" role="group" aria-label="เลือกชั้น">
+            <button id="floor-all" type="button" data-floor="all" aria-pressed="true">ทั้งบ้าน</button>
+            <button type="button" data-floor="0" aria-pressed="false">ชั้น 1</button>
+            <button type="button" data-floor="1" aria-pressed="false">ชั้น 2</button>
+          </div>
+        </div>
+
+        <div class="view-heading">
+          <div>
+            <h2 id="view-title">โมเดล 3D · ทั้งสองชั้น</h2>
+            <p id="view-note" class="view-note">ปิดหลังคา</p>
+          </div>
+          <button id="reset" class="icon-button" type="button" aria-label="กลับภาพรวม" title="กลับภาพรวม">↺</button>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="scene" aria-label="โมเดลบ้านสามมิติ ลากเพื่อหมุน ใช้ล้อเมาส์เพื่อซูม"></canvas>
+          <svg id="plan" class="plan-view" role="img" aria-label="แปลนบ้านตามสเกล" hidden></svg>
+          <div id="loader" class="loader" role="status" aria-live="polite">
+            <span class="loader-mark" aria-hidden="true"></span>
+            <strong>กำลังเตรียมโมเดลบ้าน</strong>
+            <span id="load-message">กำลังโหลดฉาก 3D…</span>
+          </div>
+        </div>
+
+        <div class="viewer-bottom">
+          <div class="camera-controls" role="group" aria-label="มุมมองกล้อง">
+            <span class="control-label">มุมมอง</span>
+            <button type="button" data-view="iso" aria-pressed="true">รอบบ้าน</button>
+            <button type="button" data-view="north" aria-pressed="false">ด้านหน้า</button>
+            <button type="button" data-view="east" aria-pressed="false">ด้านข้าง</button>
+            <button type="button" data-view="top" aria-pressed="false">มองจากบน</button>
+          </div>
+          <div class="feature-controls" role="group" aria-label="ตัวเลือกโมเดล">
+            <button id="roof" type="button" aria-pressed="true">หลังคา: ปิด</button>
+            <button id="cut" type="button" aria-pressed="false">ตัดผนัง</button>
+            <button id="night" type="button" aria-pressed="false">กลางคืน</button>
+            <button id="furniture" type="button" aria-pressed="true">เฟอร์นิเจอร์</button>
+            <button id="pan" type="button" aria-pressed="false">เลื่อนฉาก</button>
+          </div>
+          <p class="interaction-hint">ลากเพื่อหมุน · จีบสองนิ้วหรือล้อเมาส์เพื่อซูม · เลือกห้องเพื่อเปิดหลังคาและเน้นชั้นอัตโนมัติ · กด ↺ เพื่อกลับภาพรวม</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="review panel" aria-labelledby="review-title">
+      <div class="review-heading">
+        <div>
+          <p class="eyebrow">ตรวจสอบเบื้องต้น</p>
+          <h2 id="review-title">ผลตรวจเรขาคณิตของแบบ</h2>
+          <p class="helper">ตรวจความครบของผัง ช่องเปิด เฟอร์นิเจอร์ และเส้นทางตามชุดทดสอบที่มากับโมเดล</p>
+        </div>
+        <button id="validate" class="secondary-button" type="button">ตรวจอีกครั้ง</button>
+      </div>
+      <div id="validation" class="validation" aria-live="polite">กำลังตรวจแบบ…</div>
+    </section>
+
+    <footer class="disclaimer">
+      <p><strong>ข้อจำกัดของโมเดล</strong> — เป็นงานแนวคิดเพื่อสำรวจพื้นที่ ไม่ใช่แบบพร้อมก่อสร้าง และไม่ได้รับรองโครงสร้าง ระบบอาคาร กฎหมาย หรือการเข้าถึงจริง ทิศหน้าบ้านเหนือในโมเดลเป็นสมมติฐาน ยังไม่ได้ยืนยันกับที่ดิน ผนังที่เปิดโล่งระหว่างโถงกับพื้นที่ใช้งานร่วมกันต้องให้วิศวกรตรวจระบบรับน้ำหนักก่อนก่อสร้างหรือรื้อจริง เสาและคานหลังคาชานเป็นการแสดงแนวรับเท่านั้น ยังไม่ตรวจยืนยันทางวิศวกรรม หน้าต่างห้องถอดรองเท้าแสดงบานเลื่อนกระจกฝ้าและมุ้งลวดเป็นแนวคิด ไม่ได้จำลองการเปิดบาน ต้องตรวจแสง ลม ฝุ่น และการเข้าถึงช่องเปิดบนหน้างาน</p>
+      <p>เปิดใช้งานครั้งแรกต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลด Three.js สำหรับแสดงผล 3D</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+  <script src="a4-house-data.js"></script>
+  <script src="a4-tests.js"></script>
+  <script src="a4-house.js"></script>
+  <script src="a4-furniture.js"></script>
+  <script src="a4-scene.js"></script>
+  <script src="a4-plan.js"></script>
+  <script src="a4-ui.js"></script>
+</body>
+</html>
